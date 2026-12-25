@@ -1,0 +1,490 @@
+<dashboard version="2" theme="dark">
+    <label>Define</label>
+    <description>Start from what your users feel, not from 100 %. The site is read in the data model Web.</description>
+    <definition><![CDATA[
+{
+  "title": "Define an objective",
+  "description": "Start from what your users feel, not from 100 %. The site is read in the data model Web.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/slo_error_budget_tracker_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/slo_error_budget_tracker_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/slo_error_budget_tracker_for_splunk/tabs/detail_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/slo_error_budget_tracker_for_splunk/detail",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/slo_error_budget_tracker_for_splunk/tabs/define_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/slo_error_budget_tracker_for_splunk/define",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/slo_error_budget_tracker_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/slo_error_budget_tracker_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_06": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/slo_error_budget_tracker_for_splunk/icons/app_plan.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_07": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Define an objective\nStart from what your users feel, not from 100 %. The site is read in the data model Web.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_08": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Result": {
+            "width": 330
+          },
+          "Objective": {
+            "width": 260
+          },
+          "Site or server (* allowed)": {
+            "width": 280
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "save"
+      },
+      "title": "Result of the form above",
+      "description": "Keep Dry run to check, then choose Apply and Submit",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ]
+      }
+    },
+    "viz_09": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Objective": {
+            "width": 260
+          },
+          "Site or server (* allowed)": {
+            "width": 280
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "list"
+      },
+      "title": "Objectives",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ]
+      }
+    },
+    "viz_10": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Site or server (* allowed)": {
+            "width": 280
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "sites"
+      },
+      "title": "Sites seen in your data",
+      "description": "Last 24 hours, data model Web",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "save": {
+      "type": "ds.search",
+      "name": "save",
+      "options": {
+        "query": "| makeresults\n| eval name=trim($p_name|s$), site=trim($p_site|s$), kind=trim($p_kind|s$), target=trim($p_target|s$), limit_ms=trim($p_limit_ms|s$), owner=trim($p_owner|s$), status=trim($p_status|s$)\n| foreach name site kind target limit_ms owner status\n    [ eval <<FIELD>>=if('<<FIELD>>'=\"-\",\"\",'<<FIELD>>') ]\n| lookup sl_defs _key AS name OUTPUT updated_by AS known\n| eval problem=case(name=\"\",\"Name is missing\",site=\"\",\"Enter a site or a server\",isnull(tonumber(target)) OR tonumber(target)<50 OR tonumber(target)>=100,\"The target is between 50 and 99.999\",kind=\"Latency\" AND isnull(tonumber(limit_ms)),\"Latency needs a limit in milliseconds\"), updated=now(), updated_by=$env:user|s$, exists=if(isnull(known),\"New\",\"Replaces the line of \".known)\n| appendpipe\n    [ where isnull(problem) AND $p_mode|s$=\"apply\"\n    | eval k=name\n    | table k name site kind target limit_ms owner status updated updated_by\n    | outputlookup append=true key_field=k sl_defs\n    | where false() ]\n| eval result=case(isnotnull(problem),\"Not saved: \".problem,$p_mode|s$=\"apply\",\"Saved\",true(),\"Dry run: nothing was written. Choose Apply, then Submit\")\n| table result exists name site kind target limit_ms owner status\n| rename result AS \"Result\", exists AS \"Exists\", name AS \"Objective\", site AS \"Site or server (* allowed)\", kind AS \"Kind\", target AS \"Target (%)\", limit_ms AS \"Limit (ms)\", owner AS \"Owner\", status AS \"Status\"",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "list": {
+      "type": "ds.search",
+      "name": "list",
+      "options": {
+        "query": "| inputlookup sl_defs\n| sort 0 name\n| table name status kind target limit_ms site owner updated_by\n| rename name AS \"Objective\", status AS \"Status\", kind AS \"Kind\", target AS \"Target (%)\", limit_ms AS \"Limit (ms)\", site AS \"Site or server (* allowed)\", owner AS \"Owner\", updated_by AS \"Updated by\"",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "sites": {
+      "type": "ds.search",
+      "name": "sites",
+      "options": {
+        "query": "| tstats summariesonly=false count as total from datamodel=Web by Web.site Web.dest\n| rename Web.site AS site, Web.dest AS dest\n| sort 50 - total\n| table site dest total\n| rename site AS \"Site or server (* allowed)\", dest AS \"Dest\", total AS \"Requests\"",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    }
+  },
+  "inputs": {
+    "in_name": {
+      "type": "input.text",
+      "title": "Name",
+      "options": {
+        "token": "p_name",
+        "defaultValue": "-"
+      }
+    },
+    "in_site": {
+      "type": "input.text",
+      "title": "Site or server (* allowed)",
+      "options": {
+        "token": "p_site",
+        "defaultValue": "-"
+      }
+    },
+    "in_kind": {
+      "type": "input.dropdown",
+      "title": "Kind",
+      "options": {
+        "token": "p_kind",
+        "defaultValue": "Availability",
+        "items": [
+          {
+            "label": "Availability: no 5xx",
+            "value": "Availability"
+          },
+          {
+            "label": "Client errors: no 4xx, no 5xx",
+            "value": "Client errors"
+          },
+          {
+            "label": "Latency: under the limit",
+            "value": "Latency"
+          }
+        ]
+      }
+    },
+    "in_target": {
+      "type": "input.text",
+      "title": "Target (%)",
+      "options": {
+        "token": "p_target",
+        "defaultValue": "99.5"
+      }
+    },
+    "in_limit_ms": {
+      "type": "input.text",
+      "title": "Limit (ms), for latency",
+      "options": {
+        "token": "p_limit_ms",
+        "defaultValue": "-"
+      }
+    },
+    "in_owner": {
+      "type": "input.text",
+      "title": "Owner",
+      "options": {
+        "token": "p_owner",
+        "defaultValue": "-"
+      }
+    },
+    "in_status": {
+      "type": "input.dropdown",
+      "title": "Status",
+      "options": {
+        "token": "p_status",
+        "defaultValue": "Active",
+        "items": [
+          {
+            "label": "Active",
+            "value": "Active"
+          },
+          {
+            "label": "Stopped",
+            "value": "Stopped"
+          }
+        ]
+      }
+    },
+    "in_mode": {
+      "type": "input.dropdown",
+      "title": "Mode",
+      "options": {
+        "token": "p_mode",
+        "defaultValue": "dry",
+        "items": [
+          {
+            "label": "Dry run",
+            "value": "dry"
+          },
+          {
+            "label": "Apply",
+            "value": "apply"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "p_name": {
+          "value": "-"
+        },
+        "p_site": {
+          "value": "-"
+        },
+        "p_kind": {
+          "value": "Availability"
+        },
+        "p_target": {
+          "value": "99.5"
+        },
+        "p_limit_ms": {
+          "value": "-"
+        },
+        "p_owner": {
+          "value": "-"
+        },
+        "p_status": {
+          "value": "Active"
+        },
+        "p_mode": {
+          "value": "dry"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 1058,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false,
+      "submitButton": true,
+      "submitOnDashboardLoad": true
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 146,
+          "y": 14,
+          "w": 167,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 321,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 439,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 1400,
+          "h": 190
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 370,
+          "w": 1400,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 684,
+          "w": 1400,
+          "h": 340
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_name",
+      "in_site",
+      "in_kind",
+      "in_target",
+      "in_limit_ms",
+      "in_owner",
+      "in_status",
+      "in_mode"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>

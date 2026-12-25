@@ -1,0 +1,1095 @@
+<dashboard version="2" theme="dark">
+    <label>Budgets</label>
+    <description>Each ridge is an objective. What passes the plane burns its budget faster than allowed.</description>
+    <definition><![CDATA[
+{
+  "title": "Error budgets",
+  "description": "Each ridge is an objective. What passes the plane burns its budget faster than allowed.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/slo_error_budget_tracker_for_splunk/tabs/overview_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/slo_error_budget_tracker_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/slo_error_budget_tracker_for_splunk/tabs/detail_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/slo_error_budget_tracker_for_splunk/detail",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/slo_error_budget_tracker_for_splunk/tabs/define_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/slo_error_budget_tracker_for_splunk/define",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/slo_error_budget_tracker_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/slo_error_budget_tracker_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_06": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/slo_error_budget_tracker_for_splunk/icons/app_gauge.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_07": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Error budgets\nEach ridge is an objective. What passes the plane burns its budget faster than allowed.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_08": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_09": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/slo_error_budget_tracker_for_splunk/icons/check.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_10": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Healthy",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_11": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> sparklineValues | lastPoint()",
+        "trendValue": "> sparklineValues | delta(-2)",
+        "sparklineValues": "> primary | seriesByName('value')",
+        "sparklineDisplay": "below",
+        "trendDisplay": "absolute",
+        "backgroundColor": "transparent",
+        "majorColor": "#E6E9EE",
+        "majorFontSize": 30,
+        "sparklineStrokeColor": "#0284C7",
+        "showSparklineAreaGraph": true,
+        "sparklineAreaColor": "#0284C7",
+        "unit": "%",
+        "numberPrecision": 1,
+        "trendColor": "> trendValue | rangeValue(trendRange)"
+      },
+      "dataSources": {
+        "primary": "k_share"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#DC4E41"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#53A051"
+          }
+        ]
+      }
+    },
+    "viz_12": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_13": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/slo_error_budget_tracker_for_splunk/icons/target.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_14": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Objectives",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_15": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> sparklineValues | lastPoint()",
+        "trendValue": "> sparklineValues | delta(-2)",
+        "sparklineValues": "> primary | seriesByName('value')",
+        "sparklineDisplay": "below",
+        "trendDisplay": "absolute",
+        "backgroundColor": "transparent",
+        "majorColor": "#E6E9EE",
+        "majorFontSize": 30,
+        "sparklineStrokeColor": "#0284C7",
+        "showSparklineAreaGraph": true,
+        "sparklineAreaColor": "#0284C7",
+        "unit": "",
+        "numberPrecision": 0,
+        "trendColor": "> trendValue | rangeValue(trendRange)"
+      },
+      "dataSources": {
+        "primary": "k_slos"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#DC4E41"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#53A051"
+          }
+        ]
+      }
+    },
+    "viz_16": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_17": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/slo_error_budget_tracker_for_splunk/icons/alert.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_18": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "At risk",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_19": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> sparklineValues | lastPoint()",
+        "trendValue": "> sparklineValues | delta(-2)",
+        "sparklineValues": "> primary | seriesByName('value')",
+        "sparklineDisplay": "below",
+        "trendDisplay": "absolute",
+        "backgroundColor": "transparent",
+        "majorColor": "#E6E9EE",
+        "majorFontSize": 30,
+        "sparklineStrokeColor": "#0284C7",
+        "showSparklineAreaGraph": true,
+        "sparklineAreaColor": "#0284C7",
+        "unit": "",
+        "numberPrecision": 0,
+        "trendColor": "> trendValue | rangeValue(trendRange)"
+      },
+      "dataSources": {
+        "primary": "k_risk"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#53A051"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#DC4E41"
+          }
+        ]
+      }
+    },
+    "viz_20": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_21": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/slo_error_budget_tracker_for_splunk/icons/block.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_22": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Missed",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_23": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> sparklineValues | lastPoint()",
+        "trendValue": "> sparklineValues | delta(-2)",
+        "sparklineValues": "> primary | seriesByName('value')",
+        "sparklineDisplay": "below",
+        "trendDisplay": "absolute",
+        "backgroundColor": "transparent",
+        "majorColor": "#E6E9EE",
+        "majorFontSize": 30,
+        "sparklineStrokeColor": "#0284C7",
+        "showSparklineAreaGraph": true,
+        "sparklineAreaColor": "#0284C7",
+        "unit": "",
+        "numberPrecision": 0,
+        "trendColor": "> trendValue | rangeValue(trendRange)"
+      },
+      "dataSources": {
+        "primary": "k_missed"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#53A051"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#DC4E41"
+          }
+        ]
+      }
+    },
+    "viz_24": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_25": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/slo_error_budget_tracker_for_splunk/icons/gauge.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_26": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Lowest budget (%)",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_27": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> sparklineValues | lastPoint()",
+        "trendValue": "> sparklineValues | delta(-2)",
+        "sparklineValues": "> primary | seriesByName('value')",
+        "sparklineDisplay": "below",
+        "trendDisplay": "absolute",
+        "backgroundColor": "transparent",
+        "majorColor": "#E6E9EE",
+        "majorFontSize": 30,
+        "sparklineStrokeColor": "#0284C7",
+        "showSparklineAreaGraph": true,
+        "sparklineAreaColor": "#0284C7",
+        "unit": "",
+        "numberPrecision": 0,
+        "trendColor": "> trendValue | rangeValue(trendRange)"
+      },
+      "dataSources": {
+        "primary": "k_worst"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#DC4E41"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#53A051"
+          }
+        ]
+      }
+    },
+    "viz_28": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_29": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/slo_error_budget_tracker_for_splunk/icons/layers.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_30": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Requests, thousands",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "small"
+      }
+    },
+    "viz_31": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorValue": "> sparklineValues | lastPoint()",
+        "trendValue": "> sparklineValues | delta(-2)",
+        "sparklineValues": "> primary | seriesByName('value')",
+        "sparklineDisplay": "below",
+        "trendDisplay": "absolute",
+        "backgroundColor": "transparent",
+        "majorColor": "#E6E9EE",
+        "majorFontSize": 30,
+        "sparklineStrokeColor": "#0284C7",
+        "showSparklineAreaGraph": true,
+        "sparklineAreaColor": "#0284C7",
+        "unit": "",
+        "numberPrecision": 0,
+        "trendColor": "> trendValue | rangeValue(trendRange)"
+      },
+      "dataSources": {
+        "primary": "k_total"
+      },
+      "context": {
+        "trendRange": [
+          {
+            "to": 0,
+            "value": "#DC4E41"
+          },
+          {
+            "from": 0,
+            "to": 0.0001,
+            "value": "#9AA3AF"
+          },
+          {
+            "from": 0.0001,
+            "value": "#53A051"
+          }
+        ]
+      }
+    },
+    "viz_32": {
+      "type": "slo_error_budget_tracker_for_splunk.scene3d",
+      "options": {
+        "backgroundColor": "#171A20"
+      },
+      "dataSources": {
+        "primary": "scene"
+      },
+      "title": "Burn landscape",
+      "description": "Height: burn rate of the day. Click a peak",
+      "eventHandlers": [
+        {
+          "type": "drilldown.setToken",
+          "options": {
+            "tokens": [
+              {
+                "token": "node",
+                "key": "value"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "viz_33": {
+      "type": "splunk.bar",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "off",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "seriesColors": [
+          "#0284C7"
+        ],
+        "dataValuesDisplay": "all",
+        "xAxisMin": 0
+      },
+      "dataSources": {
+        "primary": "left"
+      },
+      "title": "Budget left (%)"
+    },
+    "viz_34": {
+      "type": "splunk.pie",
+      "options": {
+        "backgroundColor": "#171A20",
+        "showDonutHole": true,
+        "labelDisplay": "valuesAndPercentage",
+        "seriesColorsByField": {
+          "Healthy": "#53A051",
+          "At risk": "#F8BE34",
+          "Burning fast": "#F1813F",
+          "Missed": "#DC4E41"
+        }
+      },
+      "dataSources": {
+        "primary": "states"
+      },
+      "title": "State"
+    },
+    "viz_35": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Objective": {
+            "width": 260
+          },
+          "State": {
+            "rowBackgroundColors": "> table | seriesByName(\"State\") | matchValue(bg_state)",
+            "rowColors": "> table | seriesByName(\"State\") | matchValue(fg_state)"
+          },
+          "Site or server (* allowed)": {
+            "width": 280
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "list"
+      },
+      "title": "Objectives",
+      "description": "Selected: $node$",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ],
+        "bg_state": [
+          {
+            "match": "Healthy",
+            "value": "#2C5E2B"
+          },
+          {
+            "match": "At risk",
+            "value": "#7A5F1C"
+          },
+          {
+            "match": "Burning fast",
+            "value": "#7A2E28"
+          },
+          {
+            "match": "Missed",
+            "value": "#7A2E28"
+          }
+        ],
+        "fg_state": [
+          {
+            "match": "Healthy",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "At risk",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Burning fast",
+            "value": "#FFFFFF"
+          },
+          {
+            "match": "Missed",
+            "value": "#FFFFFF"
+          }
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "history": {
+      "type": "ds.search",
+      "name": "history",
+      "options": {
+        "query": "| inputlookup sl_history\n| sort 0 day\n| tail 60",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "k_share": {
+      "type": "ds.chain",
+      "name": "k_share",
+      "options": {
+        "extend": "history",
+        "query": "| table day share\n| rename share AS value"
+      }
+    },
+    "k_slos": {
+      "type": "ds.chain",
+      "name": "k_slos",
+      "options": {
+        "extend": "history",
+        "query": "| table day slos\n| rename slos AS value"
+      }
+    },
+    "k_risk": {
+      "type": "ds.chain",
+      "name": "k_risk",
+      "options": {
+        "extend": "history",
+        "query": "| table day risk\n| rename risk AS value"
+      }
+    },
+    "k_missed": {
+      "type": "ds.chain",
+      "name": "k_missed",
+      "options": {
+        "extend": "history",
+        "query": "| table day missed\n| rename missed AS value"
+      }
+    },
+    "k_worst": {
+      "type": "ds.chain",
+      "name": "k_worst",
+      "options": {
+        "extend": "history",
+        "query": "| table day worst\n| rename worst AS value"
+      }
+    },
+    "k_total": {
+      "type": "ds.chain",
+      "name": "k_total",
+      "options": {
+        "extend": "history",
+        "query": "| table day total\n| rename total AS value"
+      }
+    },
+    "base": {
+      "type": "ds.search",
+      "name": "base",
+      "options": {
+        "query": "| `sl_state`",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "scene": {
+      "type": "ds.search",
+      "name": "scene",
+      "options": {
+        "query": "| inputlookup sl_hours\n| where hour>=now()-1814400\n| eval day=strftime(hour,\"%Y-%m-%d\")\n| stats sum(total) as total sum(good) as good by name day\n| lookup sl_defs _key AS name OUTPUT target\n| where isnotnull(target)\n| eval id=name, value=round(min(10,(total-good)/total/(1-target/100)),2), threshold=1\n| sort 0 day\n| table id day value threshold",
+        "queryParameters": {
+          "earliest": "-24h@h",
+          "latest": "now"
+        }
+      }
+    },
+    "left": {
+      "type": "ds.chain",
+      "name": "left",
+      "options": {
+        "extend": "base",
+        "query": "| eval budget=max(0,budget)\n| sort 10 budget\n| table name budget"
+      }
+    },
+    "states": {
+      "type": "ds.chain",
+      "name": "states",
+      "options": {
+        "extend": "base",
+        "query": "| stats count by state\n| table state count"
+      }
+    },
+    "list": {
+      "type": "ds.chain",
+      "name": "list",
+      "options": {
+        "extend": "base",
+        "query": "| where $node|s$=\"*\" OR name=$node|s$\n| sort 200 budget\n| table name state kind target real budget burn1 burn6 burn24 eta total bad site owner\n| rename name AS \"Objective\", state AS \"State\", kind AS \"Kind\", target AS \"Target (%)\", real AS \"30 days (%)\", budget AS \"Budget left (%)\", burn1 AS \"Burn, 1 h\", burn6 AS \"Burn, 6 h\", burn24 AS \"Burn, 24 h\", eta AS \"Budget gone in (days)\", total AS \"Requests\", bad AS \"Bad requests\", site AS \"Site or server (* allowed)\", owner AS \"Owner\""
+      }
+    }
+  },
+  "inputs": {},
+  "defaults": {
+    "tokens": {
+      "default": {
+        "node": {
+          "value": "*"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 1306,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 146,
+          "y": 14,
+          "w": 167,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 321,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 439,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 32,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 58,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 26,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 255,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_13",
+        "type": "block",
+        "position": {
+          "x": 267,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_14",
+        "type": "block",
+        "position": {
+          "x": 293,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_15",
+        "type": "block",
+        "position": {
+          "x": 261,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_16",
+        "type": "block",
+        "position": {
+          "x": 490,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_17",
+        "type": "block",
+        "position": {
+          "x": 502,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_18",
+        "type": "block",
+        "position": {
+          "x": 528,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_19",
+        "type": "block",
+        "position": {
+          "x": 496,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_20",
+        "type": "block",
+        "position": {
+          "x": 725,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_21",
+        "type": "block",
+        "position": {
+          "x": 737,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_22",
+        "type": "block",
+        "position": {
+          "x": 763,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_23",
+        "type": "block",
+        "position": {
+          "x": 731,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_24",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_25",
+        "type": "block",
+        "position": {
+          "x": 972,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_26",
+        "type": "block",
+        "position": {
+          "x": 998,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_27",
+        "type": "block",
+        "position": {
+          "x": 966,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_28",
+        "type": "block",
+        "position": {
+          "x": 1195,
+          "y": 166,
+          "w": 225,
+          "h": 118
+        }
+      },
+      {
+        "item": "viz_29",
+        "type": "block",
+        "position": {
+          "x": 1207,
+          "y": 177,
+          "w": 22,
+          "h": 22
+        }
+      },
+      {
+        "item": "viz_30",
+        "type": "block",
+        "position": {
+          "x": 1233,
+          "y": 169,
+          "w": 184,
+          "h": 34
+        }
+      },
+      {
+        "item": "viz_31",
+        "type": "block",
+        "position": {
+          "x": 1201,
+          "y": 200,
+          "w": 213,
+          "h": 80
+        }
+      },
+      {
+        "item": "viz_32",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 298,
+          "w": 930,
+          "h": 520
+        }
+      },
+      {
+        "item": "viz_33",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 298,
+          "w": 460,
+          "h": 252
+        }
+      },
+      {
+        "item": "viz_34",
+        "type": "block",
+        "position": {
+          "x": 960,
+          "y": 560,
+          "w": 460,
+          "h": 258
+        }
+      },
+      {
+        "item": "viz_35",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 832,
+          "w": 1400,
+          "h": 440
+        }
+      }
+    ],
+    "globalInputs": []
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>
